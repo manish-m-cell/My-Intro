@@ -182,19 +182,12 @@
     }
 
     .edu-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: rgba(15, 15, 18, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: clamp(0.8rem, 3vw, 0.95rem);
-      font-weight: 600;
-      letter-spacing: 0.05em;
+      display: inline-block;
+      font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
       color: #f4f4f5;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
     }
 
     .edu-pill span.dot {
@@ -885,7 +878,7 @@
     });
 
     // ACT 1
-    gsap.to(["#heroContent", "#heroPortrait"], {
+    gsap.to(["<div class="hero-content" id="heroContent">         <div class="edu-pill">I'm</div>         <h1 class="hero-title">Gadpale Manish.</h1>       </div>", "#heroPortrait"], {
       opacity: 0.15,
       y: -18,
       scrollTrigger: {
