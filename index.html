@@ -115,6 +115,20 @@
       z-index: 0;
     }
 
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.38;
+      z-index: 1;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 78%);
+      mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 78%);
+    }
+
     .hero-content {
       position: relative;
       z-index: 2;
@@ -223,7 +237,6 @@
       height: 100%;
     }
 
-    /* Photorealistic Samsung Galaxy S25 Rear Corner Hardware Render */
     .s25-chassis {
       position: relative;
       width: 270px;
@@ -243,7 +256,6 @@
       justify-content: center;
     }
 
-    /* Side Armor Aluminum Buttons */
     .s25-chassis::before {
       content: "";
       position: absolute;
@@ -266,7 +278,6 @@
       border-radius: 2px 0 0 2px;
     }
 
-    /* Vertically Stacked S25 Triple Camera Array */
     .s25-camera-stack {
       position: absolute;
       top: 28px;
@@ -281,7 +292,6 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      /* S25 Signature Dark Ridged Metal Ring */
       background: radial-gradient(circle, #07080a 56%, #2a2e37 64%, #111317 72%, #59606e 86%, #1c1f26 100%);
       box-shadow:
         0 8px 18px rgba(0, 0, 0, 0.85),
@@ -304,7 +314,6 @@
       justify-content: center;
     }
 
-    /* Multi-coated Sapphire Optical Glint */
     .s25-glass::after {
       content: "";
       position: absolute;
@@ -318,7 +327,6 @@
       pointer-events: none;
     }
 
-    /* Main 50MP Center Lens Core & Mechanical Aperture */
     .s25-main-core {
       width: 24px;
       height: 24px;
@@ -337,7 +345,6 @@
       will-change: transform;
     }
 
-    /* LED Flash next to top lens */
     .s25-flash {
       position: absolute;
       top: 56px;
@@ -469,7 +476,6 @@
       will-change: transform, opacity;
     }
 
-    /* Beat 1 */
     .beat-1-text {
       font-size: clamp(1.6rem, 6vw, 3rem);
       font-weight: 600;
@@ -478,7 +484,6 @@
       color: #e5e5ea;
     }
 
-    /* Beat 2 */
     .beat-2-text {
       font-size: clamp(1.75rem, 6.5vw, 3.2rem);
       font-weight: 700;
@@ -487,7 +492,6 @@
       text-shadow: 0 0 32px var(--gold-glow);
     }
 
-    /* Beat 3: Word-by-word scroll illumination */
     .beat-3-quote {
       font-family: "Playfair Display", Georgia, serif;
       font-style: italic;
@@ -508,7 +512,6 @@
       text-shadow: 0 0 22px rgba(229, 193, 88, 0.45);
     }
 
-    /* Minimal End Footer */
     .site-footer {
       position: absolute;
       bottom: 26px;
@@ -568,6 +571,7 @@
   <section id="act1" class="stage-wrapper">
     <div class="stage-pin" id="pin1">
       <div class="hero-glow"></div>
+      <img src="Picsart_26-11-28_22-43-21-251.png" alt="Gadpale Manish" class="hero-bg-photo" />
       <div class="hero-content" id="heroContent">
         <div class="edu-pill">
           <span class="dot"></span>
@@ -593,18 +597,15 @@
       <div class="s25-stage">
         <div class="s25-chassis" id="s25Chassis">
           <div class="s25-camera-stack">
-            <!-- Ultra-Wide Lens -->
             <div class="s25-lens">
               <div class="s25-glass"></div>
             </div>
-            <!-- Main 50MP Wide Lens (Zoom Target) -->
             <div class="s25-lens" id="mainLens">
               <div class="s25-glass">
                 <div class="aperture-ring" id="apertureRing"></div>
                 <div class="s25-main-core" id="mainCore"></div>
               </div>
             </div>
-            <!-- 3x Telephoto Lens -->
             <div class="s25-lens">
               <div class="s25-glass"></div>
             </div>
@@ -641,17 +642,14 @@
     <div class="stage-pin" id="pin4">
       <canvas id="starfield"></canvas>
 
-      <!-- Scroll Beat 1 -->
       <div class="finale-beat" id="beat1">
         <p class="beat-1-text">I always get motivated with these words.</p>
       </div>
 
-      <!-- Scroll Beat 2 -->
       <div class="finale-beat" id="beat2">
         <p class="beat-2-text">Once SRK said...</p>
       </div>
 
-      <!-- Scroll Beat 3 -->
       <div class="finale-beat" id="beat3">
         <blockquote class="beat-3-quote" id="quoteContainer">
           “Kisi cheez ko dil se chaaho, toh puri kaaynaat use tumse milaane ki koshish mein lag jati hai.”
@@ -668,7 +666,6 @@
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
-    // 1. Global Scroll Progress & Nav Dots
     const dots = document.querySelectorAll(".nav-dot");
     const sections = ["#act1", "#act2", "#act3", "#act4"];
 
@@ -691,7 +688,6 @@
       });
     });
 
-    // 2. ACT 1: Hero Z-Space Zoom Out
     const tl1 = gsap.timeline({
       scrollTrigger: {
         trigger: "#act1",
@@ -712,8 +708,6 @@
          ease: "power2.inOut"
        }, 0.15);
 
-    // 3. ACT 2: Samsung Galaxy S25 Camera Zoom Sequence
-    // Calculate exact offset so zoom locks straight into the middle 50MP lens
     const tl2 = gsap.timeline({
       scrollTrigger: {
         trigger: "#act2",
@@ -728,13 +722,10 @@
     gsap.set("#s25Caption", { opacity: 0, y: 24 });
 
     tl2
-      // Enter & straighten S25 + show "I use this S25 to click photos."
       .to("#s25Chassis", { rotateY: 0, rotateX: 0, scale: 1, opacity: 1, duration: 0.25, ease: "power2.out" }, 0)
       .to("#s25Caption", { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.05)
       .to("#s25ZoomLabel", { opacity: 1, duration: 0.2 }, 0.2)
-      // Hold briefly so visitor reads text & sees full triple camera array
       .to("#s25Caption", { opacity: 0, y: -25, duration: 0.2 }, 0.42)
-      // Deep zoom directly onto the middle 50MP lens (offset x: +68px, y: +72px toward center)
       .to("#s25Chassis", {
         scale: 5.8,
         x: 395,
@@ -747,7 +738,6 @@
       .to("#s25ZoomLabel", { opacity: 0, duration: 0.15 }, 0.75)
       .to("#s25Chassis", { opacity: 0, duration: 0.15 }, 0.85);
 
-    // 4. ACT 3: 3D Floating Card + Interactive Tilt
     const tl3 = gsap.timeline({
       scrollTrigger: {
         trigger: "#act3",
@@ -764,15 +754,12 @@
     tl3
       .to("#floatStage", { opacity: 1, scale: 1, rotateX: 0, rotateY: 0, y: 0, duration: 0.32, ease: "power3.out" }, 0)
       .to(".floating-badge", { opacity: 1, scale: 1, stagger: 0.05, duration: 0.25, ease: "back.out(1.6)" }, 0.12)
-      // Gentle continuous float during hold
       .to("#b1", { y: -12, x: -6, duration: 0.4 }, 0.35)
       .to("#b2", { y: -14, x: 8, duration: 0.4 }, 0.35)
       .to("#b3", { y: 12, x: -8, duration: 0.4 }, 0.35)
       .to("#b4", { y: 10, x: 6, duration: 0.4 }, 0.35)
-      // Exit upward
       .to("#floatStage", { opacity: 0, scale: 0.88, y: -45, duration: 0.25, ease: "power2.in" }, 0.75);
 
-    // Interactive Cursor / Touch 3D Tilt on Card
     const ideaCard = document.getElementById("ideaCard");
     const cardGlare = document.getElementById("cardGlare");
     const pin3 = document.getElementById("pin3");
@@ -798,8 +785,6 @@
       gsap.to(ideaCard, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power2.out" });
     });
 
-    // 5. ACT 4: 3-Step SRK Motivation Finale
-    // Split quote into individual words for scroll illumination
     const quoteEl = document.getElementById("quoteContainer");
     const rawWords = quoteEl.textContent.trim().split(/\s+/);
     quoteEl.innerHTML = rawWords.map(w => `<span class="q-word">${w}</span>`).join(" ");
@@ -815,7 +800,6 @@
         pin: "#pin4",
         scrub: 1,
         onUpdate: (self) => {
-          // Beat 3 spans progress 0.52 -> 0.92
           const p = (self.progress - 0.52) / 0.40;
           const litCount = Math.floor(Math.max(0, Math.min(1, p)) * wordSpans.length);
           wordSpans.forEach((span, i) => {
@@ -835,22 +819,17 @@
     });
 
     tl4
-      // Beat 1: "I always get motivated with these words."
       .to("#beat1", { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.02)
       .to("#beat1", { opacity: 0, y: -24, scale: 0.94, duration: 0.12, ease: "power2.in" }, 0.22)
-      // Beat 2: "Once SRK said..."
       .to("#beat2", { opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }, 0.32)
       .to("#beat2", { opacity: 0, y: -24, scale: 0.94, duration: 0.10, ease: "power2.in" }, 0.46)
-      // Beat 3: The Quote (word-by-word lighting handled in onUpdate)
       .to("#beat3", { opacity: 1, y: 0, duration: 0.10, ease: "power2.out" }, 0.50)
       .to("#beat3", { scale: 1.03, duration: 0.40 }, 0.55);
 
-    // Back to Top Button
     document.getElementById("backTopBtn").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Subtle Drifting Cosmic Starlight Canvas in Act 4
     const canvas = document.getElementById("starfield");
     const ctx = canvas.getContext("2d");
     let stars = [];
