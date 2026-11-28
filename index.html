@@ -177,25 +177,17 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       will-change: transform, opacity;
     }
 
-    .edu-pill {
+    .intro-prefix {
       display: inline-block;
-      font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+      font-size: clamp(1rem, 3.8vw, 1.35rem);
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: #f4f4f5;
+      color: var(--gold);
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-    }
-
-    .edu-pill span.dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
     }
 
     .hero-title {
@@ -672,10 +664,7 @@
       <div class="hero-glow"></div>
 
       <div class="hero-content" id="heroContent">
-        <div class="edu-pill">
-          <span class="dot"></span>
-          <span>I'm</span>
-        </div>
+        <span class="intro-prefix">I'm</span>
         <h1 class="hero-title">Gadpale Manish.</h1>
       </div>
 
@@ -878,7 +867,7 @@
     });
 
     // ACT 1
-    gsap.to(["<div class="hero-content" id="heroContent">         <div class="edu-pill">I'm</div>         <h1 class="hero-title">Gadpale Manish.</h1>       </div>", "#heroPortrait"], {
+    gsap.to(["#heroContent", "#heroPortrait"], {
       opacity: 0.15,
       y: -18,
       scrollTrigger: {
