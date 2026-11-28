@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#000000" />
-  <meta property="og:title" content="Gadpale Manish • Civil Engineering, IIT Bhubaneswar" />
+  <meta property="og:title" content="Gadpale Manish" />
   <meta property="og:description" content="Still figuring out! A scroll-driven intro." />
   <title>Gadpale Manish</title>
 
@@ -31,6 +31,10 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     html {
@@ -43,6 +47,45 @@
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    body.privacy-shield {
+      filter: blur(18px) brightness(0.25);
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    .shot-card {
+      pointer-events: auto;
+    }
+
+    .ss-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(20, 20, 26, 0.95);
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .ss-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Top Scroll Progress Bar */
@@ -122,7 +165,6 @@
       z-index: 0;
     }
 
-    /* Centered text above, face below with chest gradient fade */
     .hero-content {
       position: absolute;
       top: 16%;
@@ -143,15 +185,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 16px;
+      padding: 7px 18px;
       border-radius: 999px;
       background: rgba(15, 15, 18, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      font-size: clamp(0.75rem, 2.8vw, 0.9rem);
-      font-weight: 500;
-      letter-spacing: 0.04em;
+      font-size: clamp(0.8rem, 3vw, 0.95rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
       color: #f4f4f5;
     }
 
@@ -211,7 +253,6 @@
       display: block;
     }
 
-    /* Extra gradient blend across the lower/chest portion */
     .hero-portrait-wrap::after {
       content: "";
       position: absolute;
@@ -459,10 +500,11 @@
       pointer-events: none;
     }
 
-    /* ================= ACT 3: FLOATING HUMOR CARD ================= */
-    #act3 { height: 150vh; }
+    /* ================= ACT 3: 3D ROTATING HUMOR CARD ================= */
+    #act3 { height: 170vh; }
 
     .float-stage {
+      perspective: 1100px;
       width: 100%;
       max-width: 640px;
       display: flex;
@@ -485,6 +527,7 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
       pointer-events: none;
       z-index: 3;
+      will-change: transform;
     }
 
     .badge-1 { top: -12px; left: 6%; color: #60a5fa; }
@@ -502,6 +545,8 @@
       box-shadow: 0 26px 65px rgba(0, 0, 0, 0.9);
       text-align: center;
       overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .card-status {
@@ -617,6 +662,7 @@
 </head>
 <body>
 
+  <div class="ss-toast" id="ssToast">Screenshots & saving are disabled on this page.</div>
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <div class="nav-dots" aria-hidden="true">
@@ -635,7 +681,7 @@
       <div class="hero-content" id="heroContent">
         <div class="edu-pill">
           <span class="dot"></span>
-          <span>Civil Engineering • IIT Bhubaneswar</span>
+          <span>I'm</span>
         </div>
         <h1 class="hero-title">Gadpale Manish.</h1>
       </div>
@@ -714,19 +760,19 @@
     </div>
   </section>
 
-  <!-- ================= ACT 3: FLOATING HUMOR CARD ================= -->
+  <!-- ================= ACT 3: 3D ROTATING HUMOR CARD ================= -->
   <section id="act3" class="stage-wrapper">
     <div class="stage-pin" id="pin3">
       <div class="float-stage" id="floatStage">
-        <div class="floating-badge badge-1" id="b1">C++</div>
+        <div class="floating-badge badge-1" id="b1">Idea Lab</div>
         <div class="floating-badge badge-2" id="b2">404: Idea Not Found</div>
         <div class="floating-badge badge-3" id="b3">???</div>
-        <div class="floating-badge badge-4" id="b4">Compiling...</div>
+        <div class="floating-badge badge-4" id="b4">Loading...</div>
 
         <div class="idea-card" id="ideaCard">
           <div class="card-status">Work In Progress</div>
           <h2 class="card-headline">Thinking of building something... don't know what it is. Still figuring out!</h2>
-          <p class="card-sub">Somewhere between Civil Engineering lectures, late-night C++ logic, and random 2 AM bursts of curiosity.</p>
+          <p class="card-sub">Somewhere between daily lectures and random 2 AM bursts of curiosity.</p>
         </div>
       </div>
     </div>
@@ -753,12 +799,54 @@
 
       <footer class="site-footer" id="siteFooter">
         <button class="back-top-btn" id="backTopBtn" type="button">Back to Top ↑</button>
-        <div class="footer-sig">Gadpale Manish • IIT Bhubaneswar</div>
+        <div class="footer-sig">Gadpale Manish</div>
       </footer>
     </div>
   </section>
 
   <script>
+    // Screenshot & save deterrence (browser-level)
+    const ssToast = document.getElementById("ssToast");
+    let toastTimer;
+
+    function triggerDeterrenceNotice() {
+      document.body.classList.add("privacy-shield");
+      ssToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        ssToast.classList.remove("show");
+        document.body.classList.remove("privacy-shield");
+      }, 1200);
+    }
+
+    document.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      triggerDeterrenceNotice();
+    });
+
+    document.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      const isPrintScreen = e.key === "PrintScreen" || e.keyCode === 44;
+      const isDevTools = (e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "s"].includes(key);
+      const isViewSource = (e.ctrlKey || e.metaKey) && ["u", "s", "p"].includes(key);
+      if (isPrintScreen || isDevTools || isViewSource || e.key === "F12") {
+        e.preventDefault();
+        triggerDeterrenceNotice();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        document.body.classList.add("privacy-shield");
+      } else {
+        setTimeout(() => document.body.classList.remove("privacy-shield"), 250);
+      }
+    });
+
     gsap.registerPlugin(ScrollTrigger);
 
     const dots = document.querySelectorAll(".nav-dot");
@@ -826,7 +914,23 @@
       .to("#apertureRing", { rotation: 180, scale: 1.3, duration: 0.45 }, 0.35)
       .to("#s25Chassis", { opacity: 0, duration: 0.2 }, 0.82);
 
-    // ACT 3: Floating Badges
+    // ACT 3: Scroll-Driven Card Rotation & Floating Badges
+    gsap.set("#ideaCard", { rotateX: -14, rotateY: 16, rotateZ: -3, scale: 0.94 });
+
+    gsap.to("#ideaCard", {
+      rotateX: 14,
+      rotateY: -16,
+      rotateZ: 3,
+      scale: 1.02,
+      ease: "none",
+      scrollTrigger: {
+        trigger: "#act3",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.8
+      }
+    });
+
     gsap.from(".floating-badge", {
       opacity: 0,
       y: 16,
