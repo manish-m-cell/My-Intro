@@ -109,38 +109,33 @@
 
     .hero-glow {
       position: absolute;
-      width: 75vw;
-      max-width: 560px;
-      height: 75vw;
-      max-height: 560px;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -25%);
+      width: 78vw;
+      max-width: 520px;
+      height: 52vw;
+      max-height: 360px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 193, 88, 0.16) 0%, rgba(0, 0, 0, 0) 70%);
+      background: radial-gradient(circle, rgba(229, 193, 88, 0.14) 0%, rgba(0, 0, 0, 0) 72%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .hero-bg-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      opacity: 0.36;
-      z-index: 1;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 82%);
-      mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 82%);
-    }
-
+    /* Centered text above, face below with chest gradient fade */
     .hero-content {
-      position: relative;
-      z-index: 2;
+      position: absolute;
+      top: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 820px;
+      z-index: 3;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       will-change: transform, opacity;
     }
 
@@ -150,7 +145,7 @@
       gap: 8px;
       padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(15, 15, 18, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -169,19 +164,70 @@
     }
 
     .hero-title {
-      font-size: clamp(2.8rem, 11vw, 6.2rem);
+      font-size: clamp(2.5rem, 10vw, 5.8rem);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.04;
+      line-height: 1.05;
       color: #ffffff;
       text-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.92),
-        0 0 28px rgba(255, 255, 255, 0.24);
+        0 4px 24px rgba(0, 0, 0, 0.95),
+        0 0 28px rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-portrait-wrap {
+      position: absolute;
+      top: 41%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(82vw, 390px);
+      height: min(44vh, 360px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 1;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 46%,
+        rgba(0, 0, 0, 0.42) 74%,
+        rgba(0, 0, 0, 0) 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 1) 46%,
+        rgba(0, 0, 0, 0.42) 74%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    .hero-bg-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center top;
+      opacity: 0.92;
+      display: block;
+    }
+
+    /* Extra gradient blend across the lower/chest portion */
+    .hero-portrait-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 38%,
+        rgba(0, 0, 0, 0.55) 72%,
+        rgba(0, 0, 0, 1) 100%
+      );
+      pointer-events: none;
     }
 
     .scroll-cue {
       position: absolute;
-      bottom: 24px;
+      bottom: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -190,12 +236,12 @@
       font-size: 0.75rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      z-index: 2;
+      z-index: 4;
     }
 
     .scroll-line {
       width: 1px;
-      height: 30px;
+      height: 28px;
       background: linear-gradient(180deg, rgba(255,255,255,0.85), transparent);
       animation: pulseLine 2s infinite ease-in-out;
     }
@@ -391,7 +437,6 @@
       padding: 6px;
     }
 
-    /* object-fit: contain ensures the entire photo is visible with zero cropping */
     .shot-card img {
       width: 100%;
       height: 100%;
@@ -586,7 +631,7 @@
   <section id="act1" class="stage-wrapper">
     <div class="stage-pin" id="pin1">
       <div class="hero-glow"></div>
-      <img src="Picsart_26-11-28_22-43-21-251.png" alt="Gadpale Manish" class="hero-bg-photo" />
+
       <div class="hero-content" id="heroContent">
         <div class="edu-pill">
           <span class="dot"></span>
@@ -594,6 +639,11 @@
         </div>
         <h1 class="hero-title">Gadpale Manish.</h1>
       </div>
+
+      <div class="hero-portrait-wrap" id="heroPortrait">
+        <img src="Picsart_26-11-28_22-43-21-251.png" alt="Gadpale Manish" class="hero-bg-photo" />
+      </div>
+
       <div class="scroll-cue" id="scrollCue">
         <span>Scroll or Tap</span>
         <div class="scroll-line"></div>
@@ -747,9 +797,9 @@
     });
 
     // ACT 1
-    gsap.to("#heroContent", {
-      scale: 0.9,
+    gsap.to(["#heroContent", "#heroPortrait"], {
       opacity: 0.15,
+      y: -18,
       scrollTrigger: {
         trigger: "#act1",
         start: "top top",
