@@ -62,6 +62,128 @@
 
     .shot-card {
       pointer-events: auto;
+      cursor: zoom-in;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .shot-card:active {
+      transform: scale(0.98);
+      border-color: rgba(229, 193, 88, 0.5);
+    }
+
+    /* Top Sound & Vibe Toggle Pill */
+    .audio-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 16, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #e4e4e7;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .audio-pill.active {
+      border-color: rgba(229, 193, 88, 0.6);
+      color: var(--gold);
+      box-shadow: 0 0 18px rgba(229, 193, 88, 0.18);
+    }
+
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .audio-bars span {
+      width: 2px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .audio-pill.active .audio-bars span:nth-child(1) { animation: eqBar 0.7s infinite ease-in-out; }
+    .audio-pill.active .audio-bars span:nth-child(2) { animation: eqBar 0.5s infinite ease-in-out 0.15s; }
+    .audio-pill.active .audio-bars span:nth-child(3) { animation: eqBar 0.8s infinite ease-in-out 0.3s; }
+
+    @keyframes eqBar {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* Full-Screen Photo Lightbox */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+    }
+
+    .lightbox-meta {
+      margin-top: 14px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(20, 20, 26, 0.9);
+      border: 1px solid rgba(229, 193, 88, 0.35);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .ss-toast {
@@ -441,6 +563,13 @@
       color: #ffffff;
     }
 
+    .gallery-subhint {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
     .shot-grid {
       width: 100%;
       display: grid;
@@ -485,7 +614,7 @@
       pointer-events: none;
     }
 
-    /* ================= ACT 3: 3D ROTATING HUMOR CARD ================= */
+    /* ================= ACT 3: 3D ROTATING & INTERACTIVE TILT CARD ================= */
     #act3 { height: 170vh; }
 
     .float-stage {
@@ -521,6 +650,8 @@
     .badge-4 { bottom: -8px; right: 6%; color: #34d399; }
 
     .idea-card {
+      --spot-x: 50%;
+      --spot-y: 50%;
       position: relative;
       width: 100%;
       padding: clamp(28px, 6vw, 48px) clamp(20px, 5vw, 42px);
@@ -532,6 +663,20 @@
       overflow: hidden;
       transform-style: preserve-3d;
       will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .idea-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle 240px at var(--spot-x) var(--spot-y),
+        rgba(229, 193, 88, 0.2),
+        transparent 75%
+      );
+      pointer-events: none;
+      opacity: 0.9;
     }
 
     .card-status {
@@ -608,6 +753,56 @@
       text-shadow: 0 0 22px rgba(229, 193, 88, 0.35);
     }
 
+    /* Live Spark Reaction Button */
+    .spark-wrap {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .spark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(229, 193, 88, 0.14);
+      border: 1px solid rgba(229, 193, 88, 0.5);
+      color: #fffbeb;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(229, 193, 88, 0.18);
+      transition: transform 0.18s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spark-btn:active {
+      transform: scale(0.94);
+    }
+
+    .spark-btn.sparked {
+      background: rgba(229, 193, 88, 0.28);
+      box-shadow: 0 0 34px rgba(229, 193, 88, 0.42);
+    }
+
+    .spark-star {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .spark-count {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
     .site-footer {
       position: absolute;
       bottom: 24px;
@@ -644,10 +839,22 @@
       letter-spacing: 0.06em;
     }
   </style>
-<script data-goatcounter="https://manish-intro.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+
+  <script data-goatcounter="https://manish-intro.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+
+  <button class="audio-pill" id="audioToggleBtn" type="button" aria-label="Toggle ambient sound">
+    <span class="audio-bars"><span></span><span></span><span></span></span>
+    <span id="audioLabel">Vibe: Off</span>
+  </button>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Full frame preview" />
+    <div class="lightbox-meta" id="lightboxMeta">Galaxy S25 • 24mm • f/1.8</div>
+  </div>
 
   <div class="ss-toast" id="ssToast">Screenshots & saving are disabled on this page.</div>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -720,22 +927,23 @@
         <div class="gallery-header">
           <div class="gallery-eyebrow">Shot on Galaxy S25</div>
           <h2 class="gallery-title">Full frames through my lens.</h2>
+          <p class="gallery-subhint">Tap any frame to inspect full screen</p>
         </div>
 
         <div class="shot-grid">
-          <div class="shot-card">
+          <div class="shot-card" data-src="s25-1.jpg" data-meta="S25 • Frame 01 • 24mm • f/1.8">
             <img src="s25-1.jpg" alt="Photo clicked by Gadpale Manish" />
             <span class="shot-tag">S25 • Frame 01</span>
           </div>
-          <div class="shot-card">
+          <div class="shot-card" data-src="s25-2.jpg" data-meta="S25 • Frame 02 • 24mm • f/1.8">
             <img src="s25-2.jpg" alt="Photo clicked by Gadpale Manish" />
             <span class="shot-tag">S25 • Frame 02</span>
           </div>
-          <div class="shot-card">
+          <div class="shot-card" data-src="s25-3.jpg" data-meta="S25 • Frame 03 • 67mm • f/2.4">
             <img src="s25-3.jpg" alt="Photo clicked by Gadpale Manish" />
             <span class="shot-tag">S25 • Frame 03</span>
           </div>
-          <div class="shot-card">
+          <div class="shot-card" data-src="s25-4.jpg" data-meta="S25 • Frame 04 • 13mm • f/2.2">
             <img src="s25-4.jpg" alt="Photo clicked by Gadpale Manish" />
             <span class="shot-tag">S25 • Frame 04</span>
           </div>
@@ -744,7 +952,7 @@
     </div>
   </section>
 
-  <!-- ================= ACT 3: 3D ROTATING HUMOR CARD ================= -->
+  <!-- ================= ACT 3: 3D ROTATING & INTERACTIVE TILT CARD ================= -->
   <section id="act3" class="stage-wrapper">
     <div class="stage-pin" id="pin3">
       <div class="float-stage" id="floatStage">
@@ -779,6 +987,14 @@
         <blockquote class="beat-3-quote" id="quoteContainer">
           “Kisi cheez ko dil se chaaho, toh puri kaaynaat use tumse milaane ki koshish mein lag jati hai.”
         </blockquote>
+
+        <div class="spark-wrap">
+          <button class="spark-btn" id="sparkBtn" type="button">
+            <span class="spark-star">✦</span>
+            <span id="sparkText">Leave a Spark</span>
+            <span class="spark-count" id="sparkCount">•</span>
+          </button>
+        </div>
       </div>
 
       <footer class="site-footer" id="siteFooter">
@@ -789,7 +1005,138 @@
   </section>
 
   <script>
-    // Screenshot & save deterrence (browser-level)
+    // ================= 1. HAPTICS & SYNTHESIZED AUDIO ENGINE =================
+    let audioCtx = null;
+    let ambientNodes = null;
+    let soundEnabled = false;
+    let shutterPlayed = false;
+
+    function triggerHaptic(ms = 12) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (_) {}
+      }
+    }
+
+    function playShutterClick() {
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const bufferSize = audioCtx.sampleRate * 0.045;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.008));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1800;
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+    }
+
+    function playSparkChime() {
+      if (!soundEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      [587.33, 880].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+        gain.gain.setValueAtTime(0.08, now + idx * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.06);
+        osc.stop(now + idx * 0.06 + 0.6);
+      });
+    }
+
+    function startAmbientPad() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (ambientNodes) return;
+
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.2);
+      master.connect(audioCtx.destination);
+
+      const freqs = [146.83, 220.0, 293.66]; // Warm D-A-D ambient drone
+      const oscs = freqs.map((f) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        osc.connect(master);
+        osc.start();
+        return osc;
+      });
+      ambientNodes = { oscs, master };
+    }
+
+    function stopAmbientPad() {
+      if (!ambientNodes || !audioCtx) return;
+      ambientNodes.oscs.forEach((o) => {
+        try { o.stop(); } catch (_) {}
+      });
+      ambientNodes = null;
+    }
+
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const audioLabel = document.getElementById("audioLabel");
+
+    audioToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      soundEnabled = !soundEnabled;
+      triggerHaptic(15);
+      if (soundEnabled) {
+        startAmbientPad();
+        audioToggleBtn.classList.add("active");
+        audioLabel.textContent = "Vibe: On";
+      } else {
+        stopAmbientPad();
+        audioToggleBtn.classList.remove("active");
+        audioLabel.textContent = "Vibe: Off";
+      }
+    });
+
+    // ================= 2. FULL-SCREEN PHOTO LIGHTBOX =================
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxMeta = document.getElementById("lightboxMeta");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".shot-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        e.stopPropagation();
+        triggerHaptic(12);
+        playShutterClick();
+        lightboxImg.src = card.dataset.src;
+        lightboxMeta.textContent = card.dataset.meta || "Shot on Galaxy S25";
+        lightboxModal.classList.add("open");
+      });
+    });
+
+    function closeLightbox(e) {
+      if (e) e.stopPropagation();
+      lightboxModal.classList.remove("open");
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxModal.addEventListener("click", closeLightbox);
+    lightboxImg.addEventListener("click", (e) => e.stopPropagation());
+
+    // ================= 3. SCREENSHOT & SAVE DETERRENCE =================
     const ssToast = document.getElementById("ssToast");
     let toastTimer;
 
@@ -831,6 +1178,7 @@
       }
     });
 
+    // ================= 4. GSAP SCROLL CHOREOGRAPHY =================
     gsap.registerPlugin(ScrollTrigger);
 
     const dots = document.querySelectorAll(".nav-dot");
@@ -855,11 +1203,12 @@
       });
     });
 
-    // Tap anywhere on the screen (except buttons) to smoothly scroll forward
+    // Tap anywhere on the screen (except buttons, photo cards, or modals) to scroll forward
     document.addEventListener("click", (e) => {
-      if (e.target.closest("button, a")) return;
+      if (e.target.closest("button, a, .shot-card, .lightbox-modal, .idea-card")) return;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (window.scrollY < maxScroll - 20) {
+        triggerHaptic(8);
         const step = Math.round(window.innerHeight * 0.72);
         window.scrollTo({
           top: Math.min(maxScroll, window.scrollY + step),
@@ -880,7 +1229,7 @@
       }
     });
 
-    // ACT 2: Galaxy S25 Camera Zoom
+    // ACT 2: Galaxy S25 Camera Zoom + Shutter Sound Trigger
     gsap.set("#s25Chassis", { rotateY: -18, rotateX: 10, scale: 0.88, opacity: 0 });
     const tl2 = gsap.timeline({
       scrollTrigger: {
@@ -888,7 +1237,16 @@
         start: "top top",
         end: "bottom top",
         pin: "#pin2",
-        scrub: 0.8
+        scrub: 0.8,
+        onUpdate: (self) => {
+          if (self.progress > 0.48 && !shutterPlayed) {
+            shutterPlayed = true;
+            playShutterClick();
+            triggerHaptic(14);
+          } else if (self.progress < 0.25) {
+            shutterPlayed = false;
+          }
+        }
       }
     });
 
@@ -898,10 +1256,11 @@
       .to("#apertureRing", { rotation: 180, scale: 1.3, duration: 0.45 }, 0.35)
       .to("#s25Chassis", { opacity: 0, duration: 0.2 }, 0.82);
 
-    // ACT 3: Scroll-Driven Card Rotation & Floating Badges
-    gsap.set("#ideaCard", { rotateX: -14, rotateY: 16, rotateZ: -3, scale: 0.94 });
+    // ACT 3: Scroll-Driven Card Rotation + Interactive Finger/Cursor Tilt & Spotlight
+    const ideaCard = document.getElementById("ideaCard");
+    gsap.set(ideaCard, { rotateX: -14, rotateY: 16, rotateZ: -3, scale: 0.94 });
 
-    gsap.to("#ideaCard", {
+    const scrollCardTween = gsap.to(ideaCard, {
       rotateX: 14,
       rotateY: -16,
       rotateZ: 3,
@@ -913,6 +1272,38 @@
         end: "bottom top",
         scrub: 0.8
       }
+    });
+
+    function handleCardTilt(clientX, clientY) {
+      const rect = ideaCard.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+      const pctX = (relX / rect.width) - 0.5;
+      const pctY = (relY / rect.height) - 0.5;
+
+      ideaCard.style.setProperty("--spot-x", `${relX}px`);
+      ideaCard.style.setProperty("--spot-y", `${relY}px`);
+
+      gsap.to(ideaCard, {
+        rotateY: pctX * 26,
+        rotateX: -pctY * 26,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: "auto"
+      });
+    }
+
+    ideaCard.addEventListener("pointermove", (e) => {
+      handleCardTilt(e.clientX, e.clientY);
+    });
+
+    ideaCard.addEventListener("pointerleave", () => {
+      gsap.to(ideaCard, {
+        rotateX: 0,
+        rotateY: 0,
+        duration: 0.5,
+        ease: "power2.out"
+      });
     });
 
     gsap.from(".floating-badge", {
@@ -959,11 +1350,63 @@
       .to("#beat3", { opacity: 1, y: 0, duration: 0.18 }, 0.58)
       .to("#beat3", { opacity: 1, duration: 0.25 }, 0.85);
 
+    // ================= 5. LIVE "LEAVE A SPARK" REACTION COUNTER =================
+    const sparkBtn = document.getElementById("sparkBtn");
+    const sparkCountEl = document.getElementById("sparkCount");
+    const sparkTextEl = document.getElementById("sparkText");
+    const SPARK_API = "https://api.counterapi.dev/v1/manish-intro/sparks";
+    let hasSparked = localStorage.getItem("manish_intro_sparked") === "1";
+
+    if (hasSparked) {
+      sparkBtn.classList.add("sparked");
+      sparkTextEl.textContent = "Spark Sent";
+    }
+
+    fetch(SPARK_API)
+      .then((res) => res.json())
+      .then((data) => {
+        if (typeof data.count === "number") {
+          sparkCountEl.textContent = data.count;
+        }
+      })
+      .catch(() => {
+        sparkCountEl.textContent = "1";
+      });
+
+    sparkBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      triggerHaptic(18);
+      playSparkChime();
+      if (hasSparked) return;
+
+      hasSparked = true;
+      localStorage.setItem("manish_intro_sparked", "1");
+      sparkBtn.classList.add("sparked");
+      sparkTextEl.textContent = "Spark Sent";
+
+      const currentVal = parseInt(sparkCountEl.textContent, 10);
+      if (!isNaN(currentVal)) {
+        sparkCountEl.textContent = currentVal + 1;
+      }
+
+      fetch(`${SPARK_API}/up`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (typeof data.count === "number") {
+            sparkCountEl.textContent = data.count;
+          }
+        })
+        .catch(() => {});
+    });
+
+    // Back to Top
     document.getElementById("backTopBtn").addEventListener("click", (e) => {
       e.stopPropagation();
+      triggerHaptic(10);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // ================= 6. GOLD STARFIELD PARTICLES =================
     const canvas = document.getElementById("starfield");
     const ctx = canvas.getContext("2d");
     let stars = [];
