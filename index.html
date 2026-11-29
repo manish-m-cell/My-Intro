@@ -992,7 +992,7 @@
           <button class="spark-btn" id="sparkBtn" type="button">
             <span class="spark-star">✦</span>
             <span id="sparkText">Leave a Spark</span>
-            <span class="spark-count" id="sparkCount">•</span>
+            <span class="spark-count" id="sparkCount">0</span>
           </button>
         </div>
       </div>
@@ -1072,7 +1072,7 @@
       master.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.2);
       master.connect(audioCtx.destination);
 
-      const freqs = [146.83, 220.0, 293.66]; // Warm D-A-D ambient drone
+      const freqs = [146.83, 220.0, 293.66];
       const oscs = freqs.map((f) => {
         const osc = audioCtx.createOscillator();
         osc.type = "sine";
@@ -1260,7 +1260,7 @@
     const ideaCard = document.getElementById("ideaCard");
     gsap.set(ideaCard, { rotateX: -14, rotateY: 16, rotateZ: -3, scale: 0.94 });
 
-    const scrollCardTween = gsap.to(ideaCard, {
+    gsap.to(ideaCard, {
       rotateX: 14,
       rotateY: -16,
       rotateZ: 3,
@@ -1350,28 +1350,31 @@
       .to("#beat3", { opacity: 1, y: 0, duration: 0.18 }, 0.58)
       .to("#beat3", { opacity: 1, duration: 0.25 }, 0.85);
 
-    // ================= 5. LIVE "LEAVE A SPARK" REACTION COUNTER =================
+    // ================= 5. LIVE "LEAVE A SPARK" REACTION COUNTER (GOATCOUNTER) =================
     const sparkBtn = document.getElementById("sparkBtn");
     const sparkCountEl = document.getElementById("sparkCount");
     const sparkTextEl = document.getElementById("sparkText");
-    const SPARK_API = "https://api.counterapi.dev/v1/manish-intro/sparks";
+    const GC_COUNTER_URL = "https://manish-intro.goatcounter.com/counter/%2Fspark.json";
     let hasSparked = localStorage.getItem("manish_intro_sparked") === "1";
+
+    function loadSparkCount() {
+      fetch(GC_COUNTER_URL)
+        .then((res) => (res.ok ? res.json() : { count: "0" }))
+        .then((data) => {
+          const cleanCount = String(data.count || "0").replace(/\s+/g, "");
+          sparkCountEl.textContent = cleanCount || "0";
+        })
+        .catch(() => {
+          sparkCountEl.textContent = hasSparked ? "1" : "0";
+        });
+    }
 
     if (hasSparked) {
       sparkBtn.classList.add("sparked");
       sparkTextEl.textContent = "Spark Sent";
     }
 
-    fetch(SPARK_API)
-      .then((res) => res.json())
-      .then((data) => {
-        if (typeof data.count === "number") {
-          sparkCountEl.textContent = data.count;
-        }
-      })
-      .catch(() => {
-        sparkCountEl.textContent = "1";
-      });
+    loadSparkCount();
 
     sparkBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1385,18 +1388,15 @@
       sparkTextEl.textContent = "Spark Sent";
 
       const currentVal = parseInt(sparkCountEl.textContent, 10);
-      if (!isNaN(currentVal)) {
-        sparkCountEl.textContent = currentVal + 1;
-      }
+      sparkCountEl.textContent = isNaN(currentVal) ? "1" : String(currentVal + 1);
 
-      fetch(`${SPARK_API}/up`)
-        .then((res) => res.json())
-        .then((data) => {
-          if (typeof data.count === "number") {
-            sparkCountEl.textContent = data.count;
-          }
-        })
-        .catch(() => {});
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: "/spark",
+          title: "Spark Reaction",
+          event: true,
+        });
+      }
     });
 
     // Back to Top
